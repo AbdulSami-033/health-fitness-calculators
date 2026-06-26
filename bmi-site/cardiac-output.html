@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardiac Output Calculator – CO (L/min)</title>
+
+    <meta name="description"
+        content="Calculate cardiac output using stroke volume and heart rate. Medical calculator for physiology, cardiology, and nursing students.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <header>
+            <h1>Cardiac Output Calculator</h1>
+            <p class="subtitle">Medical physiology & cardiology calculation tool</p>
+        </header>
+
+        <div class="content">
+
+            <section class="calculator-section">
+
+                <div class="form-group">
+                    <label>Stroke Volume (mL/beat)</label>
+                    <input type="number" id="sv" placeholder="e.g. 70">
+                </div>
+
+                <div class="form-group">
+                    <label>Heart Rate (beats/min)</label>
+                    <input type="number" id="hr" placeholder="e.g. 72">
+                </div>
+
+                <button class="calculate-btn" onclick="calculateCO()">Calculate Cardiac Output</button>
+                
+
+            </section>
+
+            <div class="result" id="coResult">
+                <div class="bmi-value" id="coValue"></div>
+                <div class="bmi-message" id="coMessage"></div>
+            </div>
+            <button class="open-btn" onclick="toggleSEO()">Details</button>
+            <div class="seo-content" id="seoContent">
+                <section class="info-section">
+                    <h3>What is Cardiac Output?</h3>
+                    <p>
+                        <strong>Cardiac Output (CO)</strong> is the amount of blood pumped by the heart per minute.
+                        It reflects the overall performance of the heart.
+                    </p>
+
+                    <h3>Normal Cardiac Output</h3>
+                    <ul>
+                        <li>Normal adult: <strong>4–8 L/min</strong></li>
+                    </ul>
+
+                    <p>
+                        CO is influenced by heart rate, stroke volume, preload, afterload, and contractility.
+                    </p>
+
+                    <p>
+                        Related tools:
+                        <a style="text-decoration: none; color:#667eea; font-weight: bold;"
+                            href="stroke-volume.html">Stroke Volume</a> |
+                        <a style="text-decoration: none; color:#667eea; font-weight: bold"
+                            href="cardiac-index.html">Cardiac Index</a>
+                    </p>
+                    <section class="seo-section">
+                        <h3>Cardiac Output Calculator</h3>
+
+                        <p>
+                            Cardiac output (CO) measures the amount of blood pumped by the heart per minute.
+                            It is a fundamental indicator of cardiovascular performance and tissue perfusion.
+                        </p>
+
+                        <h3>What is Stroke Volume?</h3>
+                        <p>
+                            Stroke volume is the amount of blood ejected by the left ventricle with each heartbeat.
+                            It is influenced by preload, afterload, and myocardial contractility.
+                        </p>
+
+                        <h3>What is Heart Rate?</h3>
+                        <p>
+                            Heart rate represents the number of heartbeats per minute and directly impacts
+                            cardiac output.
+                        </p>
+
+                        <h3>How to Calculate Cardiac Output?</h3>
+                        <p><strong>Cardiac Output = Stroke Volume × Heart Rate</strong></p>
+                    </section>
+
+                </section>
+
+                <section class="faq-section">
+                    <h2>FAQs</h2>
+
+                    <div class="faq-item" onclick="toggleFAQ(this)">
+                        <div class="faq-question">
+                            <h4>What is normal cardiac output?</h4>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            Normal cardiac output in adults ranges from 4 to 8 liters per minute.
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="trapped-footer">
+                <div class="footer-row main-tools">
+                    <div class="tools-column">
+                        <a href="bmi.html">BMI</a>
+                        <a href="bmr.html">BMR</a>
+                        <a href="calorie.html">Calories</a>
+                        <a href="cardiac-index.html">Cardiac Index</a>
+                    </div>
+                    <div class="tools-column">
+                        <a href="map.html">MAP</a>
+                        <a href="cardiac-output.html">Cardiac Output</a>
+                        <a href="ejection-fraction.html">EF</a>
+                        <a href="stroke-volume.html">Stroke Volume</a>
+                        <a href="icu-calculator.html">ICU</a>
+                    </div>
+                </div>
+
+                <div class="footer-row site-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+                <div class="footer-disclaimer">
+                    © 2025 HealthTools. Informational purposes only.
+                </div>
+            </footer>
+
+        </div>
+    </div>
+    <script src="main.js"></script>
+    <script>
+        function calculateCO() {
+            const sv = parseFloat(document.getElementById("sv").value);
+            const hr = parseFloat(document.getElementById("hr").value);
+
+            if (!sv || !hr) {
+                alert("Please enter valid values.");
+                return;
+            }
+
+            const co = (sv * hr) / 1000;
+            document.getElementById("coValue").innerText = co.toFixed(2) + " L/min";
+
+            let msg = (co >= 4 && co <= 8)
+                ? "Normal cardiac output"
+                : "Outside normal range";
+
+            document.getElementById("coMessage").innerText = msg;
+            document.getElementById("coResult").classList.add("show");
+        }
+
+        function toggleSEO() {
+            document.getElementById("seoContent").classList.toggle("show");
+        }
+    </script>
+
+    <script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"mainEntity": [{
+"@type": "Question",
+"name": "What is normal cardiac output?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Normal adult cardiac output is between 4 and 8 liters per minute."
+}
+}]
+}
+</script>
+
+</body>
+
+</html>

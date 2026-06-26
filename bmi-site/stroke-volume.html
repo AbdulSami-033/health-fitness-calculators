@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stroke Volume Calculator – Cardiology Tool</title>
+
+    <meta name="description"
+        content="Calculate stroke volume using end-diastolic and end-systolic volume. Medical calculator for physiology and cardiology students.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <header>
+            <h1>Stroke Volume Calculator</h1>
+            <p class="subtitle">Medical physiology & cardiology calculation tool</p>
+        </header>
+
+        <div class="content">
+
+            <section class="calculator-section">
+
+                <div class="form-group">
+                    <label>End Diastolic Volume (EDV)</label>
+                    <input type="number" id="svEdv" placeholder="mL">
+                </div>
+
+                <div class="form-group">
+                    <label>End Systolic Volume (ESV)</label>
+                    <input type="number" id="svEsv" placeholder="mL">
+                </div>
+
+                <button class="calculate-btn" onclick="calculateSV()">Calculate Stroke Volume</button>
+
+            </section>
+
+            <div class="result" id="svResult">
+                <div class="bmi-value" id="svValue"></div>
+                <div class="bmi-message">
+                    Stroke volume represents blood ejected per heartbeat.
+                </div>
+            </div>
+            <button class="open-btn" onclick="toggleSEO()">Details</button>
+            <div class="seo-content" id="seoContent">
+
+                <section class="info-section">
+                    <h2>What is Stroke Volume?</h2>
+                    <p>
+                        <strong>Stroke Volume (SV)</strong> is the amount of blood pumped by the heart
+                        during one contraction. It is a key determinant of cardiac output.
+                    </p>
+                    
+
+                        <p><strong>Stroke Volume = End-Diastolic Volume − End-Systolic Volume</strong></p>
+                    
+                    <p>
+                        SV depends on preload, afterload, and myocardial contractility.
+                    </p>
+
+                    <p>
+                        Related tools:
+                        <a style="text-decoration: none; color:#667eea; font-weight: bold;" href="ejection-fraction.html">Ejection Fraction</a> |
+                        <a style="text-decoration: none; color:#667eea; font-weight: bold;" href="cardiac-index.html">Cardiac Index</a>
+                    </p>
+                </section>
+
+            </div>
+
+            <footer class="trapped-footer">
+                <div class="footer-row main-tools">
+                    <div class="tools-column">
+                        <a href="bmi.html">BMI</a>
+                        <a href="bmr.html">BMR</a>
+                        <a href="calorie.html">Calories</a>
+                        <a href="cardiac-index.html">Cardiac Index</a>
+                    </div>
+                    <div class="tools-column">
+                        <a href="map.html">MAP</a>
+                        <a href="cardiac-output.html">Cardiac Output</a>
+                        <a href="ejection-fraction.html">EF</a>
+                        <a href="stroke-volume.html">Stroke Volume</a>
+                        <a href="icu-calculator.html">ICU</a>
+                    </div>
+                </div>
+
+                <div class="footer-row site-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+                <div class="footer-disclaimer">
+                    © 2025 HealthTools. Informational purposes only.
+                </div>
+            </footer>
+
+        </div>
+    </div>
+    <script src="main.js"></script>
+
+    <script>
+        function calculateSV() {
+            const edv = parseFloat(document.getElementById("svEdv").value);
+            const esv = parseFloat(document.getElementById("svEsv").value);
+
+            if (!edv || !esv || esv >= edv) {
+                alert("Please enter valid EDV and ESV values.");
+                return;
+            }
+
+            const sv = edv - esv;
+            document.getElementById("svValue").innerText = sv + " mL/beat";
+            document.getElementById("svResult").classList.add("show");
+        }
+
+        function toggleSEO() {
+            document.getElementById("seoContent").classList.toggle("show");
+        }
+    </script>
+
+</body>
+
+</html>

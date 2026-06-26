@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Free BMI Calculator - Calculate your Body Mass Index (BMI) to assess body weight and understand your health condition. Use our screening tool for BMI calculation with height, weight, age, and waist size.">
+    <meta name="keywords"
+        content="BMI calculater, Body Mass Index, BMI calculator, body mass, mass index, body weight, screening tool, waist size, health information, BMI chart, healthy weight range, measure of body fat">
+    <title>BMI Calculater – Check Your Body Mass Index Online</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a healthy BMI range?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A healthy BMI range for most adults is between 18.5 and 24.9."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does BMI accurately measure body fat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BMI is a general screening tool and does not directly measure body fat or muscle mass."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is BMI suitable for children?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Children's BMI is interpreted using age- and gender-specific growth charts. Parents should consult a healthcare provider."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I consult a healthcare provider?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, BMI should not replace professional medical advice. Consult a healthcare provider for personalized guidance."
+      }
+    }
+  ]
+}
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
+        </script>
+
+        <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the Waist-to-Height Ratio (WHtR)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Waist-to-Height Ratio (WHtR) is a measure of body fat distribution. It is calculated by dividing waist circumference by height. Research suggests it is a more effective predictor of heart disease and diabetes risk than BMI alone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a healthy abdominal fat ratio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A general rule of thumb is to keep your waist circumference to less than half your height (a ratio of 0.50 or less). A ratio over 0.53 for men or 0.54 for women is often associated with increased health risks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is abdominal fat more dangerous than other fat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Abdominal fat often includes visceral fat, which surrounds internal organs. This type of fat is metabolically active and releases hormones that can lead to inflammation, insulin resistance, and cardiovascular issues."
+      }
+    }
+  ]
+}
+</script>
+</script>
+
+</head>
+
+<body>
+    <!-- <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color: white;">HealthTools</h2>
+            <button class="close-btn" onclick="toggleSidebar()">×</button>
+        </div>
+        <ul class="nav-links">
+            <li><a href="calorie.html" class="active"><span>🔥</span> Calorie Calc</a></li>
+            <li><a href="bmi.html"><span>📏</span> BMI Calc</a></li>
+            <li><a href="bmr.html"><span>🔋</span> BMR Calc</a></li>
+            <li><a href="cardiac-index.html"><span>❤️</span> Cardiac Index</a></li>
+        </ul>
+    </nav>
+
+    <div class="mobile-nav">
+        <span>HealthTools</span>
+        <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+    </div> -->
+    <div class="main-layout">
+        <div class="container">
+            <header>
+                <h1>BMI Calculater – Check Your Body Mass Index Online</h1>
+                <p class="subtitle">Calculate your Body Mass Index quickly and easily with our free online screening
+                    tool
+                </p>
+            </header>
+            <div style="margin-top:20px;">
+                <a href="/" style="color:#fff;text-decoration:underline;">← Back to Home</a>
+            </div>
+
+
+            <main>
+                <div class="content">
+                    <section class="intro">
+                        <p>Use this free <strong>BMI calculater</strong> to check your <strong>Body Mass Index</strong>
+                            and
+                            understand your body weight status in seconds.</p>
+                    </section>
+
+                    <section class="calculator-section">
+                        <h2 style="margin-bottom: 25px; color: #667eea; text-align: center;">BMI Calculator</h2>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="weight">Person's Weight *</label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="weight" placeholder="Enter weight" min="1" step="0.1"
+                                        required>
+                                    <span id="weightUnit">kg</span>
+                                </div>
+                                <div class="unit-toggle">
+                                    <button class="unit-btn active"
+                                        onclick="toggleWeightUnit('kg', this)">Kilograms</button>
+                                    <button class="unit-btn" onclick="toggleWeightUnit('lbs', this)">Pounds</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="age">Age (Optional)</label>
+                                <input type="number" id="age" placeholder="Enter age" min="2" max="120">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="height">Height *</label>
+                            <div id="heightMetric" style="display: block;">
+                                <div class="input-wrapper">
+                                    <input type="number" id="heightCm" placeholder="Enter height" min="1" step="0.1">
+                                    <span>cm</span>
+                                </div>
+                            </div>
+                            <div id="heightImperial" style="display: none;">
+                                <div class="height-inputs">
+                                    <div class="input-wrapper">
+                                        <input type="number" id="heightFt" placeholder="Feet" min="1" step="1">
+                                        <span>ft</span>
+                                    </div>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="heightIn" placeholder="Inches" min="0" max="11"
+                                            step="0.1">
+                                        <span>in</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="unit-toggle">
+                                <button class="unit-btn active"
+                                    onclick="toggleHeightUnit('metric',this)">Centimeters</button>
+                                <button class="unit-btn" onclick="toggleHeightUnit('imperial', this)">Feet &
+                                    Inches</button>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="gender">Gender (Optional)</label>
+                                <select id="gender">
+                                    <option value="">Select gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Waist Size optional</label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="waist" placeholder="Enter waist size" step="0.1">
+                                    <span id="waistUnitLabel" style="font-weight: bold; color: #667eea;">cm</span>
+                                </div>
+
+                                <div class="unit-toggle">
+                                    <button type="button" class="unit-btn active"
+                                        onclick="toggleWaistUnit('cm', this)">cm</button>
+                                    <button type="button" class="unit-btn"
+                                        onclick="toggleWaistUnit('in', this)">inches</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="calculate-btn" onclick="calculateBMI()">Calculate My BMI</button>
+                    </section>
+
+                    <div id="result" class="result">
+                        <div class="bmi-value" id="bmiValue">--</div>
+                        <div class="bmi-category" id="bmiCategory">Your BMI Category</div>
+                        <div class="bmi-message" id="bmiMessage"></div>
+
+                        <div id="wthrSection"
+                            style="display: none; margin-top: 20px; border-top: 1px dashed #ccc; padding-top: 15px;">
+                            <button id="showWthrBtn" class="calculate-btn"
+                                style="background: #667eea; font-size: 0.9em;" onclick="revealAbdominalFat()">
+                                🔍 Wanna see your abdominal fat?
+                            </button>
+                            <div id="wthrResult"
+                                style="display: none; margin-top: 15px; text-align: left; padding: 15px; border-radius: 8px; background: #f8f9fa;">
+                                <h4 style="color: #667eea; margin-top: 0;">Waist-to-Height Ratio (WtHR)</h4>
+                                <p id="wthrValueText" style="font-weight: bold; font-size: 1.1em; margin-bottom: 5px;">
+                                </p>
+                                <p id="wthrMessage" style="font-size: 0.9em; line-height: 1.4; color: #444;"></p>
+                            </div>
+                        </div>
+
+
+                        <!-- <button class="calculate-btn" onclick="downloadPDF()">Download BMI Report (PDF)</button> -->
+
+                        <!-- <button onclick="downloadReport()">Download BMI Report</button> -->
+                    </div>
+
+                    <section class="info-section">
+                        <h2>BMI Chart and BMI Category</h2>
+                        <p>Below is the standard <strong>BMI Chart</strong> used for adults:</p>
+
+                        <table class="bmi-table">
+                            <thead>
+                                <tr>
+                                    <th>BMI Range</th>
+                                    <th>BMI Category</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Below 18.5</td>
+                                    <td>Underweight</td>
+                                </tr>
+                                <tr>
+                                    <td>18.5 – 24.9</td>
+                                    <td>Healthy weight range</td>
+                                </tr>
+                                <tr>
+                                    <td>25 – 29.9</td>
+                                    <td>Overweight</td>
+                                </tr>
+                                <tr>
+                                    <td>30 and above</td>
+                                    <td>Obese</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <p>Each <strong>BMI Category</strong> may indicate different <strong>risk factors</strong>
+                            related
+                            to
+                            certain <strong>health conditions</strong>.</p>
+                    </section>
+
+                    <details class="info-box">
+                        <section class="info-section">
+
+                            <h2>What Is Body Mass Index (BMI)?</h2>
+                            <p><strong>Body Mass Index (BMI)</strong>, also called <strong>Mass Index</strong>, is a
+                                widely
+                                used
+                                <strong>screening tool</strong> that helps estimate whether a person's <strong>Body
+                                    Weight</strong>
+                                is within a healthy range for their height. It is a simple numerical value based on a
+                                person's
+                                height and <strong>Person's Weight</strong>.
+                            </p>
+                            <p>BMI is commonly used as a general <strong>measure of body fat</strong> and provides
+                                useful
+                                <strong>health Information</strong> for understanding <strong>overall Health</strong>.
+                            </p>
+                        </section>
+
+                        <section class="info-section">
+                            <h2>How the BMI Calculater Works</h2>
+                            <p>This <strong>BMI calculater</strong> uses your height and <strong>body weight</strong> to
+                                calculate
+                                your <strong>Body Mass Index</strong>. For users entering height in feet and inches or
+                                weight in
+                                pounds, the tool automatically converts values into metric units for accuracy.</p>
+                            <p>BMI is calculated using a standardized formula and is suitable for most adults.</p>
+                        </section>
+
+
+
+                        <section class="info-section">
+                            <h2>What Does Your BMI Result Mean?</h2>
+                            <p>Your BMI result helps identify whether your <strong>Body Weight</strong> falls within a
+                                <strong>healthy range</strong> or if there may be an <strong>Increased risk</strong> of
+                                certain
+                                health issues. A higher or lower BMI does not diagnose a disease but highlights
+                                potential
+                                concerns
+                                related to <strong>overall Health</strong>.
+                            </p>
+                            <p>Factors such as <strong>Muscles Mass</strong>, <strong>Physical Activity</strong>, and
+                                body
+                                composition can influence BMI results.</p>
+                        </section>
+
+                        <section class="info-section">
+                            <h2>Is BMI an Accurate Health Screening Tool?</h2>
+                            <p>BMI is a useful <strong>screening tool</strong>, but it has limitations. It does not
+                                directly
+                                measure
+                                body fat distribution, muscle mass, or <strong>waist size</strong>. Individuals with
+                                higher
+                                <strong>Muscles Mass</strong> may have a higher BMI without increased health risk.
+                            </p>
+                            <p>For a complete assessment, consider other factors such as <strong>Waist Size</strong>,
+                                lifestyle
+                                habits, and professional evaluation by a <strong>Healthcare provider</strong>.</p>
+                        </section>
+
+                        <section class="info-section">
+                            <h2>BMI for Children and Teens</h2>
+                            <p>A <strong>child's BMI</strong> is calculated differently than adult BMI. It considers age
+                                and
+                                gender
+                                and is interpreted using growth charts rather than fixed ranges. Parents should consult
+                                an
+                                <strong>official website</strong> or a qualified <strong>Healthcare provider</strong>
+                                for
+                                accurate
+                                evaluation.
+                            </p>
+                        </section>
+
+                        <section class="info-section">
+                            <h2>BMI, Risk Factors, and Health Conditions</h2>
+                            <p>An unhealthy BMI may be associated with certain <strong>risk factors</strong> that could
+                                affect
+                                long-term health. Maintaining a <strong>Healthy weight range</strong>, engaging in
+                                regular
+                                <strong>physical activity</strong>, and following balanced nutrition can support better
+                                outcomes.
+                            </p>
+                            <p>BMI should always be viewed as part of broader <strong>health Information</strong>, not
+                                as a
+                                standalone diagnosis.</p>
+                        </section>
+
+                        <section class="faq-section">
+                            <h2>Frequently Asked Questions</h2>
+
+                            <div class="faq-item" onclick="toggleFAQ(this)">
+                                <div class="faq-question">
+                                    <h4>What is a healthy BMI range?</h4>
+                                    <span class="faq-icon">+</span>
+                                </div>
+                                <div class="faq-answer">A <strong>Healthy weight range</strong> for most adults is a BMI
+                                    between
+                                    18.5 and 24.9.
+                                </div>
+                            </div>
+
+                            <div class="faq-item" onclick="toggleFAQ(this)">
+                                <div class="faq-question">
+                                    Does BMI measure body fat accurately?
+                                    <span class="faq-icon">+</span>
+                                </div>
+                                <div class="faq-answer">BMI is a general <strong>measure of body fat</strong>, but it
+                                    does
+                                    not
+                                    account for muscle mass or body composition.</div>
+                            </div>
+
+                            <div class="faq-item" onclick="toggleFAQ(this)">
+                                <div class="faq-question">
+                                    Should I share sensitive information in this tool?
+                                    <span class="faq-icon">+</span>
+                                </div>
+                                <div class="faq-answer">No. This tool does not collect or store <strong>sensitive
+                                        information</strong>.</div>
+                            </div>
+
+                            <div class="faq-item" onclick="toggleFAQ(this)">
+                                <div class="faq-question">
+                                    Can physical activity affect BMI?
+                                    <span class="faq-icon">+</span>
+                                </div>
+                                <div class="faq-answer">Yes. Regular <strong>Physical Activity</strong> can influence
+                                    body
+                                    composition and <strong>overall health</strong>.</div>
+                            </div>
+
+                            <div class="faq-item" onclick="toggleFAQ(this)">
+                                <div class="faq-question">
+                                    Should I consult a healthcare provider?
+                                    <span class="faq-icon">+</span>
+                                </div>
+                                <div class="faq-answer">For personalized advice or concerns about a specific
+                                    <strong>health
+                                        condition</strong>, consult a qualified <strong>Healthcare provider</strong>.
+                                </div>
+                            </div>
+                        </section>
+
+                        <div class="disclaimer-box">
+                            <p><strong>Disclaimer:</strong> This <strong>BMI calculater</strong> provides general
+                                <strong>health
+                                    information</strong> for educational purposes only. It is not a medical diagnosis
+                                and
+                                should
+                                not
+                                replace advice from a <strong>healthcare provider</strong>.
+                        </div>
+
+
+                </div>
+                </details>
+                <div class="internal-links-box">
+                    <p>
+                        Your BMI works best when combined with
+                        <a href="bmr.html">Basal Metabolic Rate (BMR)</a>
+                        and
+                        <a href="calorie.html">Daily calorie intake</a> calculations.
+                    </p>
+
+                    <p class="internal-link">
+                        <a href="bmi-men-women.html">BMI for Men and Women</a>
+                    </p>
+                </div>
+
+            </main>
+
+            <footer class="trapped-footer">
+                <div class="footer-row main-tools">
+                    <div class="tools-column">
+                        <a href="bmi.html">BMI</a>
+                        <a href="bmr.html">BMR</a>
+                        <a href="calorie.html">Calories</a>
+                        <a href="cardiac-index.html">Cardiac Index</a>
+                    </div>
+                    <div class="tools-column">
+                        <a href="map.html">MAP</a>
+                        <a href="cardiac-output.html">Cardiac Output</a>
+                        <a href="ejection-fraction.html">EF</a>
+                        <a href="stroke-volume.html">Stroke Volume</a>
+                        <a href="icu-calculator.html">ICU</a>
+                    </div>
+                </div>
+
+                <div class="footer-row site-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+                <div class="footer-disclaimer">
+                    © 2025 HealthTools. Informational purposes only.
+                </div>
+            </footer>
+        </div>
+        <script src="main.js"></script>
+        <script>
+            let weightUnit = 'kg';
+            let heightUnit = 'metric';
+            let waistUnit = 'cm';
+
+            function toggleWeightUnit(unit, btn) {
+                weightUnit = unit;
+                document.getElementById('weightUnit').textContent = unit;
+                // Sync waist unit: kg -> cm, lbs -> in
+                waistUnit = (unit === 'kg') ? 'cm' : 'in';
+                document.getElementById('waistUnitLabel').textContent = waistUnit;
+
+                const parent = btn.parentElement;
+                parent.querySelectorAll('.unit-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            }
+
+            function toggleHeightUnit(unit, btn) {
+                heightUnit = unit;
+                const metric = document.getElementById('heightMetric');
+                const imperial = document.getElementById('heightImperial');
+
+                if (unit === 'metric') {
+                    metric.style.display = 'block';
+                    imperial.style.display = 'none';
+                } else {
+                    metric.style.display = 'none';
+                    imperial.style.display = 'block';
+                }
+
+                const parent = btn.parentElement;
+                parent.querySelectorAll('.unit-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            }
+
+            function toggleWaistUnit(unit, btn) {
+                waistUnit = unit;
+                document.getElementById('waistUnitLabel').textContent = unit;
+                const parent = btn.parentElement;
+                parent.querySelectorAll('.unit-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            }
+
+            function calculateBMI() {
+                let weight = parseFloat(document.getElementById('weight').value);
+                let heightCm;
+
+                if (!weight || weight <= 0) { alert('Please enter a valid weight'); return; } if (heightUnit === 'metric') {
+                    heightCm = parseFloat(document.getElementById('heightCm').value);
+                } else {
+                    const
+                        ft = parseFloat(document.getElementById('heightFt').value) || 0; const
+                            inches = parseFloat(document.getElementById('heightIn').value) || 0; heightCm = (ft * 30.48) + (inches * 2.54);
+                } if (!heightCm || heightCm <= 0) { alert('Please enter a valid height'); return; } if (weightUnit === 'lbs') { weight = weight * 0.453592; } const heightM = heightCm / 100; const bmi = weight / (heightM * heightM);
+                displayResult(bmi);
+            } function displayResult(bmi) {
+                const result = document.getElementById('result'); const
+                    bmiValue = document.getElementById('bmiValue'); const bmiCategory = document.getElementById('bmiCategory');
+                const bmiMessage = document.getElementById('bmiMessage'); bmiValue.textContent = bmi.toFixed(1); // BMI logic
+                let category, color, message; if (bmi < 18.5) {
+                    category = 'Underweight'; color = '#3498db';
+                    message = 'You may need to gain some weight for optimal health.';
+                } else if (bmi < 25) {
+                    category = 'Normal Weight'; color = '#2ecc71'; message = 'Great job! You are in a healthy weight range.';
+                }
+                else if (bmi < 30) {
+                    category = 'Overweight'; color = '#f1c40f';
+                    message = 'Consider a balanced diet and regular exercise.';
+                } else {
+                    category = 'Obese'; color = '#e74c3c';
+                    message = 'We recommend consulting a healthcare provider.';
+                } bmiCategory.textContent = category;
+                bmiCategory.style.backgroundColor = color + '20'; bmiCategory.style.color = color;
+                bmiMessage.innerHTML = '<strong>Health Information:</strong> ' + message; // --- ABDOMINAL FAT SECTION ---
+                const waistInput = document.getElementById('waist').value; const
+                    wthrSection = document.getElementById('wthrSection'); const
+                        wthrResultArea = document.getElementById('wthrResult'); const showBtn = document.getElementById('showWthrBtn');
+                if (waistInput && parseFloat(waistInput) > 0) {
+                    wthrSection.style.display = 'block';
+                    wthrResultArea.style.display = 'none';
+                    showBtn.style.display = 'inline-block';
+                } else {
+                    wthrSection.style.display = 'none';
+                }
+
+                result.classList.add('show');
+                result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+
+
+            function revealAbdominalFat() {
+                let heightCm;
+                if (heightUnit === 'metric') {
+                    heightCm = parseFloat(document.getElementById('heightCm').value);
+                } else {
+                    const ft = parseFloat(document.getElementById('heightFt').value) || 0;
+                    const inches = parseFloat(document.getElementById('heightIn').value) || 0;
+                    heightCm = (ft * 30.48) + (inches * 2.54);
+                }
+
+                let waist = parseFloat(document.getElementById('waist').value);
+                if (waistUnit === 'in') { waist = waist * 2.54; }
+
+                const wthr = waist / heightCm;
+                document.getElementById('wthrValueText').textContent = `Your Ratio: ${wthr.toFixed(2)}`;
+
+                let msg = "";
+                if (wthr <= 0.42) msg = "You may be underweight. Focus on nutrient-rich foods."; else if (wthr <= 0.52)
+                    msg = "Healthy! Your waist is less than half your height."; else if (wthr <= 0.57)
+                    msg = "Increased Risk: Your ratio suggests some excess abdominal fat."; else
+                    msg = "High Risk: This ratio is linked to higher heart health risks.";
+                document.getElementById('wthrMessage').textContent = msg;
+                document.getElementById('wthrResult').style.display = 'block';
+                document.getElementById('showWthrBtn').style.display = 'none';
+            } function downloadPDF() {
+                const { jsPDF
+                } = window.jspdf; const doc = new jsPDF(); const bmi = document.getElementById('bmiValue').textContent; const
+                    category = document.getElementById('bmiCategory').textContent; doc.text("BMI REPORT", 20, 20);
+                doc.text(`BMI Value: ${bmi}`, 20, 35); doc.text(`Category: ${category}`, 20, 45);
+                doc.save("BMI-Report.pdf");
+            } 
+            // function toggleFAQ(element) { element.classList.toggle('active'); }
+
+            function toggleFAQ(item) {
+                const answer = item.querySelector(".faq-answer");
+                const icon = item.querySelector(".faq-icon");
+
+                const isOpen = item.classList.contains("active");
+
+                // Close all FAQs (optional but recommended)
+                document.querySelectorAll(".faq-item").forEach(faq => {
+                    faq.classList.remove("active");
+                    faq.querySelector(".faq-answer").style.maxHeight = null;
+                    faq.querySelector(".faq-icon").textContent = "+";
+                });
+
+                // Open clicked FAQ
+                if (!isOpen) {
+                    item.classList.add("active");
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                    icon.textContent = "−";
+                }
+            }
+        </script>
+
+    </div>
+</body>
+
+</html>

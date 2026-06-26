@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardiac Index Calculator | Measure Heart Performance</title>
+    <meta name="description"
+        content="Free Cardiac Index calculator to estimate heart performance using cardiac output and body surface area.">
+    <link rel="stylesheet" href="style.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Cardiac Index?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cardiac Index measures heart performance by relating cardiac output to body surface area."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Cardiac Index?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cardiac Index measures how effectively the heart pumps blood relative to body surface area, providing insight into heart performance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a normal cardiac index range?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A normal cardiac index ranges from 2.5 to 4.0 liters per minute per square meter (L/min/m²)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is body surface area important for cardiac index?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Body surface area standardizes cardiac output measurements based on body size, improving accuracy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is cardiac index used clinically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Cardiac index is widely used by healthcare providers to evaluate heart function, especially in critical care settings."
+      }
+    }
+  ]
+}
+</script>
+
+<body class="plain-page">
+    <div class="main-layout">
+        <div class="container">
+            <header>
+                <h1>Cardiac Index Calculator</h1>
+                <p class="subtitle">Estimate heart performance using cardiac output and body surface area</p>
+            </header>
+
+            <div style="margin-top:20px;">
+                <a href="/" style="color:#fff;text-decoration:underline;">← Back to Home</a>
+            </div>
+
+            <main>
+                <div class="content">
+                    <section class="calculator-section">
+                        <h2 style="text-align:center;color:#667eea;">Cardiac Index Calculator</h2>
+
+                        <div class="form-group">
+                            <label>Cardiac Output (L/min)</label>
+                            <input type="number" id="co" placeholder="e.g. 5.0" step="0.1">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Body Surface Area (m²)</label>
+                            <input type="number" id="bsa" placeholder="e.g. 1.8" step="0.01">
+                        </div>
+
+                        <button class="calculate-btn" onclick="calculateCI()">Calculate Cardiac Index</button>
+                    </section>
+
+                    <div id="ciResult" class="result">
+                        <div class="bmi-value" id="ciValue">--</div>
+                        <div class="bmi-category" id="ciCategory"></div>
+                        <div class="bmi-message" id="ciMessage"></div>
+                    </div>
+
+                    <section class="calculator-section"
+                        style="margin-top: 30px; border-top: 2px dashed #eee; padding-top: 20px;">
+                        <h3 style="text-align:center; color:#667eea;">Don't know your Body Surface Area?</h3>
+
+                        <div class="form-group">
+                            <label>Height *</label>
+                            <div id="heightMetric">
+                                <div class="input-wrapper">
+                                    <input type="number" id="heightCm" placeholder="cm">
+                                    <span>cm</span>
+                                </div>
+                            </div>
+                            <div id="heightImperial" style="display: none;">
+                                <div class="height-inputs" style="display: flex; gap: 10px;">
+                                    <input type="number" id="heightFt" placeholder="Feet" style="flex:1;">
+                                    <input type="number" id="heightIn" placeholder="Inches" style="flex:1;">
+                                </div>
+                            </div>
+                            <div class="unit-toggle" style="margin-top:10px;">
+                                <button type="button" class="unit-btn active" id="btnCm"
+                                    onclick="toggleHeightType('metric')">Centimeters</button>
+                                <button type="button" class="unit-btn" id="btnFt"
+                                    onclick="toggleHeightType('imperial')">Feet & Inches</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Weight *</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="weight" placeholder="Value">
+                                <span id="bsaWeightLabel">kg</span>
+                            </div>
+                            <div class="unit-toggle" style="margin-top:10px;">
+                                <button type="button" class="unit-btn active"
+                                    onclick="setBSAWeightUnit('kg', this)">kg</button>
+                                <button type="button" class="unit-btn"
+                                    onclick="setBSAWeightUnit('lbs', this)">lbs</button>
+                            </div>
+                        </div>
+
+                        <button class="calculate-btn" onclick="calculateBSA()">Auto Calculate Body Surface Area</button>
+                    </section>
+
+
+
+                    <section class="info-section">
+                        <h2>Cardiac Index Normal Range Chart</h2>
+                        <table class="bmi-table">
+                            <tr>
+                                <th>Cardiac Index (L/min/m²)</th>
+                                <th>Interpretation</th>
+                            </tr>
+                            <tr>
+                                <td>Below 2.2</td>
+                                <td>Low cardiac output</td>
+                            </tr>
+                            <tr>
+                                <td>2.2 – 4.0</td>
+                                <td>Normal cardiac index</td>
+                            </tr>
+                            <tr>
+                                <td>Above 4.0</td>
+                                <td>High cardiac output</td>
+                            </tr>
+                        </table>
+                    </section>
+
+                    <details>
+                        <summary><strong>How to Measure Cardiac Output & Body Surface Area</strong></summary>
+                        <p><strong>Cardiac Output (CO)</strong> is the amount of blood the heart pumps per minute.</p>
+                        <p><strong>Body Surface Area (BSA)</strong> represents the total surface area of the human body.
+                            We use the Mosteller formula: $\text{BSA} = \sqrt{\frac{\text{Height(cm)} \times
+                            \text{Weight(kg)}}{3600}}$</p>
+                    </details>
+
+                    <!-- <section class="faq-section">
+                        <h2>Frequently Asked Questions</h2>
+                        <div class="faq-item" onclick="toggleFAQ(this)">
+                            <div class="faq-question">What is Cardiac Index? <span class="faq-icon">+</span></div>
+                            <div class="faq-answer">It is a measure of heart performance that relates cardiac output to
+                                body surface area.</div>
+                        </div>
+                    </section> -->
+
+
+
+                    <details class="info-box">
+                        <section class="info-section">
+
+                            <!-- <section class="info-section">
+                                <h2>What Is Cardiac Index?</h2>
+                                <p>
+                                    <strong>Cardiac Index (CI)</strong> is a cardiovascular measurement that relates
+                                    cardiac output to body surface area. It helps assess how well the heart
+                                    pumps blood relative to body size.
+                                </p>
+                            </section> -->
+
+                            <section class="info-section">
+                                <h2>How Cardiac Index Is Calculated</h2>
+                                <p>
+                                    Cardiac Index is calculated using the formula:
+                                    <strong>Cardiac Output ÷ Body Surface Area (BSA)</strong>.
+                                </p>
+                                <p>
+                                    Because body size affects cardiac output, indexing it to BSA provides
+                                    a more accurate assessment of heart function.
+                                </p>
+                            </section>
+
+                            <section class="info-section">
+                                <h2>Normal Cardiac Index Range</h2>
+                                <p>
+                                    A normal cardiac index typically ranges between
+                                    <strong>2.5 and 4.0 L/min/m²</strong>.
+                                    Values below or above this range may indicate cardiovascular concerns.
+                                </p>
+                            </section>
+
+                            <section class="info-section">
+                                <h2>Why Cardiac Index Matters</h2>
+                                <p>
+                                    Cardiac Index is commonly used in clinical settings to evaluate heart
+                                    performance, fluid status, and response to treatment.
+                                    It is especially important for patients with heart conditions.
+                                </p>
+                            </section>
+
+                            <section class="info-section">
+                                <h2>Use Cardiac Index as a Screening Tool</h2>
+                                <p>
+                                    Cardiac Index is a <strong>screening tool</strong> and should not be used
+                                    alone to diagnose medical conditions. Always consult a
+                                    <strong>healthcare provider</strong> for medical advice.
+                                </p>
+                            </section>
+
+
+                            <section class="faq-section">
+                                <h2>Frequently Asked Questions (Cardiac Index)</h2>
+
+                                <div class="faq-item" onclick="toggleFAQ(this)">
+                                    <div class="faq-question">
+                                        <h4>What is Cardiac Index?</h4>
+                                        <span class="faq-icon">+</span>
+                                    </div>
+                                    <div class="faq-answer">
+                                        Cardiac Index (CI) measures how well the heart pumps blood relative to body
+                                        surface
+                                        area.
+                                        It provides a more accurate assessment of heart function than cardiac output
+                                        alone.
+                                    </div>
+                                </div>
+
+                                <div class="faq-item" onclick="toggleFAQ(this)">
+                                    <div class="faq-question">
+                                        <h4>What is a normal cardiac index range?</h4>
+                                        <span class="faq-icon">+</span>
+                                    </div>
+                                    <div class="faq-answer">
+                                        A normal cardiac index typically ranges between
+                                        <strong>2.5 to 4.0 L/min/m²</strong>.
+                                        Values outside this range may indicate heart-related conditions.
+                                    </div>
+                                </div>
+
+                                <div class="faq-item" onclick="toggleFAQ(this)">
+                                    <div class="faq-question">
+                                        <h4>Why is body surface area used in cardiac index?</h4>
+                                        <span class="faq-icon">+</span>
+                                    </div>
+                                    <div class="faq-answer">
+                                        Body Surface Area (BSA) helps standardize cardiac output based on body size,
+                                        making cardiac index comparisons more accurate across individuals.
+                                    </div>
+                                </div>
+
+                                <div class="faq-item" onclick="toggleFAQ(this)">
+                                    <div class="faq-question">
+                                        <h4>Is cardiac index used in medical diagnosis?</h4>
+                                        <span class="faq-icon">+</span>
+                                    </div>
+                                    <div class="faq-answer">
+                                        Yes. Healthcare providers use cardiac index to assess heart performance,
+                                        especially in critical care and cardiac conditions.
+                                    </div>
+                                </div>
+
+                                <div class="faq-item" onclick="toggleFAQ(this)">
+                                    <div class="faq-question">
+                                        <h4>Can this tool replace medical tests?</h4>
+                                        <span class="faq-icon">+</span>
+                                    </div>
+                                    <div class="faq-answer">
+                                        No. This calculator is a screening and educational tool only.
+                                        Always consult a healthcare provider for diagnosis or treatment.
+                                    </div>
+                                </div>
+                            </section>
+                        </section>
+                    </details>
+                    <div class="disclaimer-box">
+                        <strong>Medical Disclaimer:</strong> This calculator is for informational purposes only.
+                    </div>
+
+                </div>
+            </main>
+
+            <footer class="trapped-footer">
+                <div class="footer-row main-tools">
+                    <div class="tools-column">
+                        <a href="bmi.html">BMI</a>
+                        <a href="bmr.html">BMR</a>
+                        <a href="calorie.html">Calories</a>
+                        <a href="cardiac-index.html">Cardiac Index</a>
+                    </div>
+                    <div class="tools-column">
+                        <a href="map.html">MAP</a>
+                        <a href="cardiac-output.html">Cardiac Output</a>
+                        <a href="ejection-fraction.html">EF</a>
+                        <a href="stroke-volume.html">Stroke Volume</a>
+                        <a href="icu-calculator.html">ICU</a>
+                    </div>
+                </div>
+
+                <div class="footer-row site-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+                <div class="footer-disclaimer">
+                    © 2025 HealthTools. Informational purposes only.
+                </div>
+            </footer>
+        </div>
+
+        <script>
+            let currentHeightUnit = 'metric';
+            let bsaWUnit = 'kg';
+
+            function toggleHeightType(unit) {
+                currentHeightUnit = unit;
+                document.getElementById('heightMetric').style.display = unit === 'metric' ? 'block' : 'none';
+                document.getElementById('heightImperial').style.display = unit === 'imperial' ? 'block' : 'none';
+                document.getElementById('btnCm').classList.toggle('active', unit === 'metric');
+                document.getElementById('btnFt').classList.toggle('active', unit === 'imperial');
+            }
+
+            function setBSAWeightUnit(unit, btn) {
+                bsaWUnit = unit;
+                document.getElementById('bsaWeightLabel').textContent = unit;
+                const parent = btn.parentElement;
+                parent.querySelectorAll('.unit-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            }
+
+            function calculateBSA() {
+                let heightInCm;
+                let weight = parseFloat(document.getElementById("weight").value);
+
+                if (currentHeightUnit === 'metric') {
+                    heightInCm = parseFloat(document.getElementById("heightCm").value);
+                } else {
+                    const ft = parseFloat(document.getElementById("heightFt").value) || 0;
+                    const inch = parseFloat(document.getElementById("heightIn").value) || 0;
+                    heightInCm = (ft * 30.48) + (inch * 2.54);
+                }
+
+                if (bsaWUnit === 'lbs') {
+                    weight = weight * 0.453592;
+                }
+
+                if (!heightInCm || !weight || heightInCm <= 0 || weight <= 0) {
+                    alert("Please enter valid height and weight");
+                    return;
+                }
+
+                const bsa = Math.sqrt((heightInCm * weight) / 3600);
+                document.getElementById("bsa").value = bsa.toFixed(2);
+            }
+
+            function calculateCI() {
+                const co = parseFloat(document.getElementById("co").value);
+                const bsa = parseFloat(document.getElementById("bsa").value);
+
+                if (!co || !bsa || co <= 0 || bsa <= 0) {
+                    alert("Please enter valid values. Tip: Use the calculator below to find your BSA first.");
+                    return;
+                }
+
+                const ci = co / bsa;
+                document.getElementById("ciValue").textContent = ci.toFixed(2) + " L/min/m²";
+
+                let category, message, color;
+                if (ci < 2.2) {
+                    category = "Low Cardiac Index";
+                    color = "#d32f2f";
+                    message = "This may indicate reduced heart performance.";
+                } else if (ci <= 4.0) {
+                    category = "Normal Cardiac Index";
+                    color = "#388e3c";
+                    message = "This value falls within the normal range.";
+                } else {
+                    category = "High Cardiac Index";
+                    color = "#f57c00";
+                    message = "Higher-than-normal values should be interpreted clinically.";
+                }
+
+                const catDiv = document.getElementById("ciCategory");
+                catDiv.textContent = category;
+                catDiv.style.color = color;
+                document.getElementById("ciMessage").innerHTML = "<strong>Health Information:</strong> " + message;
+                document.getElementById("ciResult").classList.add("show");
+            }
+
+            function toggleFAQ(element) {
+                element.classList.toggle("active");
+                const icon = element.querySelector(".faq-icon");
+                icon.textContent = element.classList.contains("active") ? "-" : "+";
+            }
+
+            function toggleFAQ(item) {
+                const answer = item.querySelector(".faq-answer");
+                const icon = item.querySelector(".faq-icon");
+
+                const isOpen = item.classList.contains("active");
+
+                // Close all FAQs (optional but recommended)
+                document.querySelectorAll(".faq-item").forEach(faq => {
+                    faq.classList.remove("active");
+                    faq.querySelector(".faq-answer").style.maxHeight = null;
+                    faq.querySelector(".faq-icon").textContent = "+";
+                });
+
+                // Open clicked FAQ
+                if (!isOpen) {
+                    item.classList.add("active");
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                    icon.textContent = "−";
+                }
+            }
+        </script>
+    </div>
+</body>
+
+</html>

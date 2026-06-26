@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAP Calculator – Mean Arterial Pressure</title>
+
+    <meta name="description"
+        content="Calculate mean arterial pressure (MAP) using systolic and diastolic blood pressure. Medical calculator for students.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<script type="application/ld+json">
+{
+"@context":"https://schema.org",
+"@type":"FAQPage",
+"mainEntity":[
+{"@type":"Question","name":"What is a normal MAP?","acceptedAnswer":{"@type":"Answer","text":"Normal MAP ranges from 70 to 100 mmHg in healthy adults."}},
+{"@type":"Question","name":"Why is MAP important?","acceptedAnswer":{"@type":"Answer","text":"MAP reflects organ perfusion better than systolic blood pressure alone."}},
+{"@type":"Question","name":"What happens if MAP is low?","acceptedAnswer":{"@type":"Answer","text":"Low MAP can result in poor organ perfusion and shock."}}
+]
+}
+</script>
+
+<body>
+    <div class="container">
+
+        <header>
+            <h1>MAP Calculator</h1>
+            <p class="subtitle">Mean Arterial Pressure (MAP) – Medical Tool</p>
+        </header>
+
+        <div class="content">
+
+            <section class="calculator-section">
+
+                <div class="form-group">
+                    <label>Systolic BP (mmHg)</label>
+                    <input type="number" id="sbp" placeholder="e.g. 120">
+                </div>
+
+                <div class="form-group">
+                    <label>Diastolic BP (mmHg)</label>
+                    <input type="number" id="dbp" placeholder="e.g. 80">
+                </div>
+
+                <button class="calculate-btn" onclick="calculateMAP()">Calculate MAP</button>
+
+            </section>
+
+            <div class="result" id="mapResult">
+                <div class="bmi-value" id="mapValue"></div>
+                <div class="bmi-message" id="mapMessage"></div>
+            </div>
+            <section class="info-section">
+                <h2>What is Mean Arterial Pressure?</h2>
+                <p>
+                    <strong>Mean Arterial Pressure (MAP)</strong> represents the average pressure in arteries
+                    during one cardiac cycle and reflects tissue perfusion.
+                </p>
+
+                <h3>Normal MAP</h3>
+                <ul>
+                    <li><strong>70–100 mmHg</strong> – Adequate perfusion</li>
+                </ul>
+            </section>
+
+            </section>
+            <div class="seo-content show">
+                <details class="info-box">
+                    <section class="info-section">
+
+
+                        <h3>Mean Arterial Pressure (MAP) Calculator</h3>
+
+                        <p>
+                            Mean Arterial Pressure (MAP) is a critical hemodynamic parameter that represents the
+                            average blood pressure in the arteries during one cardiac cycle. It is widely used
+                            in ICU, anesthesia, and emergency medicine to assess organ perfusion.
+                        </p>
+
+                        <h3>What is Systolic Blood Pressure (SBP)?</h3>
+                        <p>
+                            Systolic blood pressure is the pressure exerted on arterial walls when the heart
+                            contracts and pumps blood into circulation. It is the top number in a blood pressure
+                            reading and reflects cardiac output and arterial stiffness.
+                        </p>
+
+                        <h3>What is Diastolic Blood Pressure (DBP)?</h3>
+                        <p>
+                            Diastolic blood pressure is the pressure in the arteries when the heart relaxes
+                            between beats. It reflects peripheral vascular resistance and coronary artery perfusion.
+                        </p>
+
+                        <h3>How to Calculate MAP?</h3>
+                        <p>
+                            MAP is calculated using the formula:
+                        </p>
+                        <p><strong>MAP = (SBP + 2 × DBP) ÷ 3</strong></p>
+
+                        <p>
+                            A MAP of at least <strong>65 mmHg</strong> is generally required to maintain adequate organ
+                            perfusion,
+                            especially in critically ill patients.
+                        </p>
+                    </section>
+
+                    <section class="faq-section">
+                        <h2>MAP – Frequently Asked Questions</h2>
+
+                        <div class="faq-item" onclick="toggleFAQ(this)">
+                            <div class="faq-question">
+                                <h4> What is a normal MAP?</h4>
+                                <span class="faq-icon">+</span>
+                            </div>
+
+                            <div class="faq-answer">Normal MAP ranges from 70 to 100 mmHg in healthy adults.</div>
+                        </div>
+
+                        <div class="faq-item" onclick="toggleFAQ(this)">
+                            <div class="faq-question">
+                                <h4>Why is MAP more important than BP?</h4>
+                                <span class="faq-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                MAP better reflects tissue perfusion than systolic blood pressure alone.
+                            </div>
+                        </div>
+
+                        <div class="faq-item" onclick="toggleFAQ(this)">
+                            <div class="faq-question">
+                                <h4>What happens if MAP is low?</h4>
+                                <span class="faq-icon">+</span>
+
+                            </div>
+
+                            <div class="faq-answer">
+                                Low MAP may result in inadequate blood flow to vital organs and can lead to shock.
+                            </div>
+                        </div>
+                    </section>
+
+                </details>
+
+            </div>
+
+            <footer class="trapped-footer">
+                <div class="footer-row main-tools">
+                    <div class="tools-column">
+                        <a href="bmi.html">BMI</a>
+                        <a href="bmr.html">BMR</a>
+                        <a href="calorie.html">Calories</a>
+                        <a href="cardiac-index.html">Cardiac Index</a>
+                    </div>
+                    <div class="tools-column">
+                        <a href="map.html">MAP</a>
+                        <a href="cardiac-output.html">Cardiac Output</a>
+                        <a href="ejection-fraction.html">EF</a>
+                        <a href="stroke-volume.html">Stroke Volume</a>
+                        <a href="icu-calculator.html">ICU</a>
+                    </div>
+                </div>
+
+                <div class="footer-row site-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+                <div class="footer-disclaimer">
+                    © 2025 HealthTools. Informational purposes only.
+                </div>
+            </footer>
+
+        </div>
+    </div>
+    <script src="main.js"></script>
+    <script>
+        function calculateMAP() {
+            const sbp = parseFloat(document.getElementById("sbp").value);
+            const dbp = parseFloat(document.getElementById("dbp").value);
+
+            if (!sbp || !dbp) {
+                alert("Enter valid BP values.");
+                return;
+            }
+
+            const map = (sbp + (2 * dbp)) / 3;
+            document.getElementById("mapValue").innerText = map.toFixed(1) + " mmHg";
+
+            let msg = map >= 70 ? "Adequate tissue perfusion" : "Low perfusion risk";
+            document.getElementById("mapMessage").innerText = msg;
+
+            document.getElementById("mapResult").classList.add("show");
+        }
+    </script>
+
+
+
+</body>
+
+</html>

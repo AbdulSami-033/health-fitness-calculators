@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie Calculator – Daily Calorie Needs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are daily calorie needs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Daily calorie needs represent the energy required to maintain body weight based on BMR and activity level."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many calories should I eat to lose weight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A calorie deficit of 300–500 calories per day is commonly recommended for sustainable weight loss."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many calories are needed for muscle gain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Muscle gain typically requires consuming 300–500 calories above maintenance, combined with resistance training."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are calorie calculators accurate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Calorie calculators provide estimates and may vary depending on individual metabolism and lifestyle factors."
+      }
+    }
+  ]
+}
+</script>
+
+<body>
+    <div class="main-layout">
+        <div class="container">
+            <header>
+                <h1>Daily Calorie Calculator</h1>
+                <p class="subtitle">Estimate calories for weight loss, muscle gain, or maintenance</p>
+            </header>
+
+            <div class="content">
+                <section class="calculator-section">
+                    <h2 style="text-align:center; color:#667eea; margin-bottom: 25px;">Calorie Needs Calculator</h2>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select id="gender">
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Age *</label>
+                            <input type="number" id="age" placeholder="Years">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Height *</label>
+                        <div class="height-inputs">
+                            <input type="number" id="heightCm" placeholder="cm">
+                            <div id="imperialHeightInputs" style="display:none; gap:10px;">
+                                <input type="number" id="heightFt" placeholder="ft" style="flex:1;">
+                                <input type="number" id="heightIn" placeholder="in" style="flex:1;">
+                            </div>
+                        </div>
+                        <div class="unit-toggle" style="margin-top: 10px;">
+                            <button type="button" class="unit-btn active" id="btnCm"
+                                onclick="setHeightUnit('cm')">Centimeters</button>
+                            <button type="button" class="unit-btn" id="btnFt" onclick="setHeightUnit('ft')">Feet &
+                                Inches</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Weight *</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="weight" placeholder="Enter weight" step="0.1">
+                            <span id="weightUnitLabel">kg</span>
+                        </div>
+                        <div class="unit-toggle" style="margin-top: 10px;">
+                            <button type="button" class="unit-btn active" id="btnKg"
+                                onclick="setWeightUnit('kg')">Kg</button>
+                            <button type="button" class="unit-btn" id="btnLbs"
+                                onclick="setWeightUnit('lbs')">lbs</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Activity Level</label>
+                        <select id="activity">
+                            <option value="1.2">Sedentary (Little or no exercise)</option>
+                            <option value="1.375">Light Activity (1-3 days/week)</option>
+                            <option value="1.55">Moderate Activity (3-5 days/week)</option>
+                            <option value="1.725">Active (6-7 days/week)</option>
+                            <option value="1.9">Very Active (Extreme exercise/job)</option>
+                        </select>
+                    </div>
+
+                    <button class="calculate-btn" onclick="calculateCalories()">Calculate</button>
+                </section>
+
+                <div class="result" id="result">
+                    <div class="bmi-value" id="calories"></div>
+                    <div class="bmi-message" id="message"></div>
+                    <button class="detail-btn" onclick="toggleDetails()">View Details</button>
+
+                    <div id="detailsSection" class="details-section">
+                        <h3 style="margin-bottom: 10px;">Calories for Different Goals</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 8px;"><strong>Weight Maintenance:</strong> <span
+                                    id="maintainCal"></span> kcal/day</li>
+                            <li style="margin-bottom: 8px;"><strong>Weight Loss:</strong> <span id="lossCal"></span>
+                                kcal/day</li>
+                            <li style="margin-bottom: 8px;"><strong>Weight Gain:</strong> <span id="gainCal"></span>
+                                kcal/day</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <button class="reset-btn" onclick="resetForm()">Reset</button>
+
+                <div id="macroSection" class="macro-section">
+                    <h3>Daily Macronutrients (40/30/30)</h3>
+                    <div class="macro-grid">
+                        <div class="macro-card carbs">
+                            <span class="macro-label">Carbs (40%)</span>
+                            <span class="macro-value" id="carbsGrams">0g</span>
+                        </div>
+                        <div class="macro-card protein">
+                            <span class="macro-label">Protein (30%)</span>
+                            <span class="macro-value" id="proteinGrams">0g</span>
+                        </div>
+                        <div class="macro-card fats">
+                            <span class="macro-label">Fats (30%)</span>
+                            <span class="macro-value" id="fatsGrams">0g</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="info-section">
+                <h2>How Calorie Intake Works</h2>
+                <p>Your calorie needs depend on your Basal Metabolic Rate (BMR) and physical activity. We use the
+                    Mifflin-St Jeor equation, considered the most accurate for estimating daily energy needs.</p>
+            </section>
+            <details class="info-box">
+                <section class="info-section">
+                    <section class="faq-section">
+                        <h2>Frequently Asked Questions (Calorie Intake)</h2>
+
+                        <div class="faq-item" onclick="toggleFAQ(this)">
+                            <div class="faq-question">
+                                <h4>What are daily calorie needs?</h4>
+                                <span class="faq-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                Daily calorie needs represent the amount of energy your body requires
+                                to maintain weight based on BMR and physical activity level.
+                            </div>
+                        </div>
+
+                        <div class="faq-item" onclick="toggleFAQ(this)">
+                            <div class="faq-question">
+                                <h4>How many calories should I eat to lose weight?</h4>
+                                <span class="faq-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                For healthy weight loss, most people aim to consume
+                                <strong>300–500 calories less</strong> than their daily maintenance needs.
+                            </div>
+                        </div>
+
+                        <div class="faq-item" onclick="toggleFAQ(this)">
+                            <div class="faq-question">
+                                <h4>How many calories are needed for muscle gain?</h4>
+                                <span class="faq-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                Muscle gain typically requires a calorie surplus of
+                                <strong>300–500 calories above maintenance</strong>,
+                                along with adequate protein intake and strength training.
+                            </div>
+                        </div>
+
+                        <div class="faq-item" onclick="toggleFAQ(this)">
+                            <div class="faq-question">
+                                <h4>Are calorie calculators accurate?</h4>
+                                <span class="faq-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                Calorie calculators provide estimates based on formulas.
+                                Individual metabolism, body composition, and lifestyle may affect accuracy.
+                            </div>
+                        </div>
+
+                        <div class="faq-item" onclick="toggleFAQ(this)">
+                            <div class="faq-question">
+                                <h4>Should I track calories daily?</h4>
+                                <span class="faq-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                Tracking calories can help with awareness and goal setting,
+                                but long-term success depends on consistency and healthy habits.
+                            </div>
+                        </div>
+                    </section>
+                </section>
+
+            </details>
+            <div class="internal-links-box">
+                <p>
+                    Your calorie needs depend on
+                    <a style="text-decoration: none; color:#667eea;" href="bmr.html">BMR</a> and
+                    <a style="text-decoration: none; color:#667eea;" href="bmi.html">Body Mass Index (BMI)</a>.
+                </p>
+                <p>
+                    <a style="text-decoration: none; color:#667eea;" href="how-many-calories-should-i-eat.html">Calories
+                        intake Guide</a>
+                </p>
+            </div>
+            <footer class="trapped-footer">
+                <div class="footer-row main-tools">
+                    <div class="tools-column">
+                        <a href="bmi.html">BMI</a>
+                        <a href="bmr.html">BMR</a>
+                        <a href="calorie.html">Calories</a>
+                        <a href="cardiac-index.html">Cardiac Index</a>
+                    </div>
+                    <div class="tools-column">
+                        <a href="map.html">MAP</a>
+                        <a href="cardiac-output.html">Cardiac Output</a>
+                        <a href="ejection-fraction.html">EF</a>
+                        <a href="stroke-volume.html">Stroke Volume</a>
+                        <a href="icu-calculator.html">ICU</a>
+                    </div>
+                </div>
+
+                <div class="footer-row site-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+                <div class="footer-disclaimer">
+                    © 2025 HealthTools. Informational purposes only.
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        let currentHeightUnit = "cm";
+        let currentWeightUnit = "kg";
+
+        function setHeightUnit(unit) {
+            currentHeightUnit = unit;
+            const cmInput = document.getElementById("heightCm");
+            const imperialInputs = document.getElementById("imperialHeightInputs");
+            const btnCm = document.getElementById("btnCm");
+            const btnFt = document.getElementById("btnFt");
+
+            if (unit === "cm") {
+                cmInput.style.display = "block";
+                imperialInputs.style.display = "none";
+                btnCm.classList.add("active");
+                btnFt.classList.remove("active");
+            } else {
+                cmInput.style.display = "none";
+                imperialInputs.style.display = "flex";
+                btnCm.classList.remove("active");
+                btnFt.classList.add("active");
+            }
+        }
+
+        function setWeightUnit(unit) {
+            currentWeightUnit = unit;
+            document.getElementById("weightUnitLabel").innerText = unit;
+            const btnKg = document.getElementById("btnKg");
+            const btnLbs = document.getElementById("btnLbs");
+
+            if (unit === "kg") {
+                btnKg.classList.add("active");
+                btnLbs.classList.remove("active");
+            } else {
+                btnKg.classList.remove("active");
+                btnLbs.classList.add("active");
+            }
+        }
+
+        function calculateCalories() {
+            const gender = document.getElementById("gender").value;
+            const age = parseFloat(document.getElementById("age").value);
+            const activity = parseFloat(document.getElementById("activity").value);
+            let heightCm, weightKg;
+
+            // Get Height in CM
+            if (currentHeightUnit === "cm") {
+                heightCm = parseFloat(document.getElementById("heightCm").value);
+            } else {
+                const ft = parseFloat(document.getElementById("heightFt").value) || 0;
+                const inch = parseFloat(document.getElementById("heightIn").value) || 0;
+                heightCm = (ft * 30.48) + (inch * 2.54);
+            }
+
+            // Get Weight in KG
+            let weightInput = parseFloat(document.getElementById("weight").value);
+            if (currentWeightUnit === "kg") {
+                weightKg = weightInput;
+            } else {
+                weightKg = weightInput * 0.453592;
+            }
+
+            if (!age || !heightCm || !weightKg) {
+                alert("Please fill all fields correctly");
+                return;
+            }
+
+            // Mifflin-St Jeor Formula
+            const bmr = (gender === "male")
+                ? (10 * weightKg + 6.25 * heightCm - 5 * age + 5)
+                : (10 * weightKg + 6.25 * heightCm - 5 * age - 161);
+
+            const tdee = Math.round(bmr * activity);
+
+            // Update UI
+            document.getElementById("calories").innerText = tdee + " kcal/day";
+            document.getElementById("maintainCal").innerText = tdee;
+            document.getElementById("lossCal").innerText = tdee - 500;
+            document.getElementById("gainCal").innerText = tdee + 500;
+            document.getElementById("message").innerText = "Estimated daily calories based on your activity level.";
+
+            // Macros (40% Carbs, 30% Protein, 30% Fats)
+            document.getElementById("carbsGrams").innerText = Math.round((tdee * 0.4) / 4) + "g";
+            document.getElementById("proteinGrams").innerText = Math.round((tdee * 0.3) / 4) + "g";
+            document.getElementById("fatsGrams").innerText = Math.round((tdee * 0.3) / 9) + "g";
+
+            document.getElementById("result").classList.add("show");
+        }
+
+        function toggleDetails() {
+            document.getElementById("detailsSection").classList.toggle("show");
+        }
+
+        function resetForm() {
+            document.querySelectorAll('input').forEach(input => input.value = "");
+            document.getElementById("result").classList.remove("show");
+            document.getElementById("detailsSection").classList.remove("show");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleFAQ(item) {
+            const answer = item.querySelector(".faq-answer");
+            const icon = item.querySelector(".faq-icon");
+
+            const isOpen = item.classList.contains("active");
+
+            // Close all FAQs (optional but recommended)
+            document.querySelectorAll(".faq-item").forEach(faq => {
+                faq.classList.remove("active");
+                faq.querySelector(".faq-answer").style.maxHeight = null;
+                faq.querySelector(".faq-icon").textContent = "+";
+            });
+
+            // Open clicked FAQ
+            if (!isOpen) {
+                item.classList.add("active");
+                answer.style.maxHeight = answer.scrollHeight + "px";
+                icon.textContent = "−";
+            }
+        }
+    </script>
+</body>
+
+</html>

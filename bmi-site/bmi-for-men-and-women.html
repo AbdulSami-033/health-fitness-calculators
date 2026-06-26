@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>BMI for Men vs Women | Healthy BMI Range</title>
+    <meta name="description"
+        content="Learn the difference between BMI for men and women, healthy BMI ranges, and how to interpret BMI charts.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is BMI different for men and women?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The BMI formula is the same for men and women, but interpretation may differ due to differences in body composition."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a healthy BMI range?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A healthy BMI range for most adults is between 18.5 and 24.9."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is BMI accurate for athletes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BMI may overestimate body fat in athletes due to higher muscle mass."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should BMI be used alone to assess health?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. BMI should be used along with other health indicators such as waist size, physical activity, and overall health."
+      }
+    }
+  ]
+}
+</script>
+
+<body class="plain-page">
+    <div class="container">
+
+        <header>
+            <h1>BMI for Men and Women</h1>
+            <p class="subtitle">Understanding healthy BMI ranges for adults</p>
+        </header>
+
+        <div class="content">
+
+            <section class="info-section">
+                <p>
+                    <strong>Body Mass Index (BMI)</strong> is a screening tool used to
+                    assess body weight relative to height.
+                    While the formula is the same, <strong>BMI interpretation can differ</strong>
+                    between men and women due to body composition.
+                </p>
+            </section>
+
+            <section class="info-section">
+                <h2>Healthy BMI Range</h2>
+                <p>
+                    For most adults, a <strong>healthy BMI range</strong> falls between
+                    <strong>18.5 and 24.9</strong>.
+                    Values below or above this range may indicate health risks.
+                </p>
+            </section>
+
+            <section class="info-section">
+                <h2>BMI Differences Between Men and Women</h2>
+                <p>
+                    Men generally have more muscle mass, while women tend to have
+                    a higher percentage of body fat.
+                    As a result, BMI may not reflect health status equally for everyone.
+                </p>
+            </section>
+
+            <section class="info-section">
+                <h2>Using BMI as a Screening Tool</h2>
+                <p>
+                    BMI is not a diagnostic tool.
+                    It should be used alongside other indicators such as
+                    waist size, physical activity, and overall health.
+                </p>
+            </section>
+
+            <section class="info-section">
+                <h2>Check Your BMI</h2>
+                <p>
+                    Use our <a style="text-decoration: none; color:#667eea;" href="bmi.html">BMI Calculator</a> to find
+                    your BMI category
+                    and understand what it means for your health.
+                </p>
+            </section>
+
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <h4>Is BMI accurate for athletes?</h4>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        BMI may overestimate body fat in athletes due to high muscle mass.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <h4>Do men and women have different BMI charts?</h4>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        The BMI categories are the same,
+                        but health risks may differ due to body composition.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <h4>Should I rely only on BMI?</h4>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        No. BMI should be combined with other health measurements
+                        for accurate assessment.
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="trapped-footer">
+            <footer class="trapped-footer">
+                <div class="footer-row main-tools">
+                    <div class="tools-column">
+                        <a href="bmi.html">BMI</a>
+                        <a href="bmr.html">BMR</a>
+                        <a href="calorie.html">Calories</a>
+                        <a href="cardiac-index.html">Cardiac Index</a>
+                    </div>
+                    <div class="tools-column">
+                        <a href="map.html">MAP</a>
+                        <a href="cardiac-output.html">Cardiac Output</a>
+                        <a href="ejection-fraction.html">EF</a>
+                        <a href="stroke-volume.html">Stroke Volume</a>
+                        <a href="icu-calculator.html">ICU</a>
+                    </div>
+                </div>
+
+                <div class="footer-row site-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+                <div class="footer-disclaimer">
+                    © 2025 HealthTools. Informational purposes only.
+                </div>
+            </footer>
+
+    </div>
+
+    <script>
+        function toggleFAQ(item) {
+            const answer = item.querySelector(".faq-answer");
+            const icon = item.querySelector(".faq-icon");
+
+            const isOpen = item.classList.contains("active");
+
+            // Close all FAQs (optional but recommended)
+            document.querySelectorAll(".faq-item").forEach(faq => {
+                faq.classList.remove("active");
+                faq.querySelector(".faq-answer").style.maxHeight = null;
+                faq.querySelector(".faq-icon").textContent = "+";
+            });
+
+            // Open clicked FAQ
+            if (!isOpen) {
+                item.classList.add("active");
+                answer.style.maxHeight = answer.scrollHeight + "px";
+                icon.textContent = "−";
+            }
+        }
+    </script>
+</body>
+
+</html>

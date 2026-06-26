@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejection Fraction Calculator (EF%) – Cardiology Tool</title>
+
+    <meta name="description"
+        content="Calculate ejection fraction (EF%) using end-diastolic and end-systolic volumes. Medical calculator for cardiology and physiology students.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- FAQ SCHEMA -->
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "FAQPage",
+"mainEntity": [
+{
+"@type": "Question",
+"name": "What is a normal ejection fraction?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "A normal ejection fraction is typically 55% or higher."
+}
+},
+{
+"@type": "Question",
+"name": "Is low ejection fraction dangerous?",
+"acceptedAnswer": {
+"@type": "Answer",
+"text": "Low EF may indicate heart failure and requires medical evaluation."
+}
+}
+]
+}
+</script>
+
+<body>
+    <div class="container">
+
+        <header>
+            <h1>Ejection Fraction Calculator</h1>
+            <p class="subtitle">Medical calculator for cardiology & physiology students</p>
+        </header>
+
+        <div class="content">
+
+            <section class="calculator-section">
+
+                <div class="form-group">
+                    <label>End Diastolic Volume (EDV)</label>
+                    <input type="number" id="edv" placeholder="mL">
+                </div>
+
+                <div class="form-group">
+                    <label>End Systolic Volume (ESV)</label>
+                    <input type="number" id="esv" placeholder="mL">
+                </div>
+
+                <button class="calculate-btn" onclick="calculateEF()">Calculate EF</button>
+
+            </section>
+
+            <div class="result" id="efResult">
+                <div class="bmi-value" id="efValue"></div>
+                <div class="bmi-message" id="efMessage"></div>
+            </div>
+
+            <button class="open-btn" onclick="toggleSEO()">Details</button>
+
+            <!-- SEO CONTENT (HIDDEN) -->
+            <div class="seo-content" id="seoContent">
+
+                <section class="info-section">
+                    <h3>What is Ejection Fraction?</h3>
+                    <p>
+                        <strong>Ejection Fraction (EF)</strong> is a measurement of the percentage of blood
+                        leaving the heart with each contraction. It is commonly used to assess
+                        left ventricular systolic function.
+                    </p>
+
+                    <h3>Normal Ejection Fraction Range</h3>
+                    <ul>
+                        <li><strong>≥ 55%</strong> – Normal</li>
+                        <li><strong>45–54%</strong> – Mildly Reduced</li>
+                        <li><strong>35–44%</strong> – Moderately Reduced</li>
+                        <li><strong>&lt; 35%</strong> – Severely Reduced</li>
+                    </ul>
+
+                    <p>
+                        EF is commonly measured using echocardiography and is essential in diagnosing
+                        heart failure and cardiomyopathy.
+                    </p>
+
+                    <h3>Ejection Fraction Calculator</h3>
+
+                    <p>
+                        Ejection Fraction (EF) is a key measure of cardiac function that indicates
+                        the percentage of blood pumped out of the ventricle during each contraction.
+                    </p>
+
+                    <h3>What is End-Diastolic Volume (EDV)?</h3>
+                    <p>
+                        EDV is the volume of blood in the ventricle at the end of filling (diastole).
+                        It represents preload.
+                    </p>
+
+                    <h3>What is End-Systolic Volume (ESV)?</h3>
+                    <p>
+                        ESV is the volume of blood remaining in the ventricle after contraction.
+                    </p>
+
+                    <h3>How to Calculate Ejection Fraction?</h3>
+                    <p><strong>EF = (EDV − ESV) ÷ EDV × 100</strong></p>
+
+
+                    <p>
+                        Related tools:
+                        <a style="text-decoration: none; color:#667eea; font-weight: bold;"
+                            href="stroke-volume.html">Stroke Volume Calculator</a> |
+                        <a style="text-decoration: none; color:#667eea; font-weight: bold;"
+                            href="cardiac-index.html">Cardiac Index Calculator</a>
+                    </p>
+                </section>
+
+                <section class="faq-section">
+                    <h2>Frequently Asked Questions</h2>
+
+                    <div class="faq-item" onclick="toggleFAQ(this)">
+                        <div class="faq-question">
+                            <h4>What is a normal ejection fraction?</h4>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            A normal ejection fraction is usually <strong>55% or higher</strong>.
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFAQ(this)">
+                        <div class="faq-question">
+                            <h4>Is low EF dangerous?</h4>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            Low EF may indicate heart failure and requires clinical evaluation.
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFAQ(this)">
+                        <div class="faq-question">
+                            <h4>Can EF improve?</h4>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            Yes, EF can improve with proper treatment and lifestyle changes.
+                        </div>
+                    </div>
+
+                </section>
+            </div>
+
+            <footer class="trapped-footer">
+                <div class="footer-row main-tools">
+                    <div class="tools-column">
+                        <a href="bmi.html">BMI</a>
+                        <a href="bmr.html">BMR</a>
+                        <a href="calorie.html">Calories</a>
+                        <a href="cardiac-index.html">Cardiac Index</a>
+                    </div>
+                    <div class="tools-column">
+                        <a href="map.html">MAP</a>
+                        <a href="cardiac-output.html">Cardiac Output</a>
+                        <a href="ejection-fraction.html">EF</a>
+                        <a href="stroke-volume.html">Stroke Volume</a>
+                        <a href="icu-calculator.html">ICU</a>
+                    </div>
+                </div>
+
+                <div class="footer-row site-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+                <div class="footer-disclaimer">
+                    © 2025 HealthTools. Informational purposes only.
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <script>
+        function calculateEF() {
+            const edv = parseFloat(document.getElementById("edv").value);
+            const esv = parseFloat(document.getElementById("esv").value);
+
+            if (!edv || !esv || esv >= edv) {
+                alert("Please enter valid EDV and ESV values.");
+                return;
+            }
+
+            const ef = ((edv - esv) / edv) * 100;
+            let interpretation = "";
+
+            if (ef >= 55) interpretation = "Normal systolic function";
+            else if (ef >= 45) interpretation = "Mildly reduced EF";
+            else if (ef >= 35) interpretation = "Moderately reduced EF";
+            else interpretation = "Severely reduced EF";
+
+            document.getElementById("efValue").innerText = ef.toFixed(1) + "%";
+            document.getElementById("efMessage").innerText = interpretation;
+            document.getElementById("efResult").classList.add("show");
+        }
+
+        function toggleSEO() {
+            document.getElementById("seoContent").classList.toggle("show");
+        }
+    </script>
+
+
+    <script src="main.js"></script>
+</body>
+
+</html>
